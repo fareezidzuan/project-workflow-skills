@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.15.0 — 2026-12-11
+Four new skills: session and decision logging, Figma file organisation, and FigJam workflow documentation. Now ten skills.
+
+- **session-log v1.0 (new):** logs a work session any time. Appends `## Session N — <short title>` to today's file (or creates `# yyyy-mm-dd` with Session 1), recording area, done, links and artifacts, decisions, and open items. Earlier sessions are never edited. Saves in `docs/session-logs/`, the workspace, or a Google Drive folder, in place.
+- **decision-log v1.0 (new):** logs a decision any time. Default is a row in a module or feature topic table (`docs/decisions/<module-or-feature>.md`, columns Topic, Our rule, Why); standalone `nnn-short-title.md` for repo-wide decisions. Shows the draft first; never renumbers.
+- **figma-file-setup v1.0 (new):** Tuliss page baseline (🎨 Exploration and 🔄 UI Design on `#1E1E1E`, 🧩 Local components on `#F5F5F5`), one block per feature (Section Header, then Happy Path, Edge Cases and Error Handling with fixed fills, padding and spacing), Design Notes, Autoflow arrows, naming and status rules. Inspects first, asks before changes, never deletes. Cover thumbnails are planned for a later version.
+- **figjam-workflow-docs v1.0 (new):** the detailed FigJam flow style (title shape, dashed spine, dashed flow sections, info tables with red note stickies, reference tables), plus PNG and PDF always built separately from an arranged HTML layout, never from a FigJam export. `-melayu` and `-english` suffixes for language versions.
+- **project-repo-setup v2.12:** onboarding asks where session logs should be saved (project docs folder, Google Drive folder, or another folder) when the setup is Folders only, has no GitHub repo, or keeps docs outside the repo, and records a non-default answer as `Session logs:` in `CLAUDE.md`. Wrap-up handoffs mention the four new skills. Health check reads the `Session logs:` line. Templates updated (session-log and decision-topic templates).
+- **conventions.md:** `docs/decisions/` now allows topic tables (`<module-or-feature>.md`) alongside numbered files, with a grouping rule so decisions are not piled up in many small files; session-log location (including Google Drive for projects without a repo) and heading format. Existing rules unchanged.
+- **Works-with block** in the six existing skills lists all ten; their versions are unchanged. **README** / **starter-prompts** updated. Plugin version `1.15.0`.
+
 ## 1.14.0 — 2026-11-22
 Anti-slop P3: gated autonomous factory loop (default off). Completes the Anti-slop track (P0–P3).
 

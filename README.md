@@ -1,15 +1,19 @@
 # Project Workflow Skills
 
-Six Claude skills for designers who work with Figma, code, and clients. No GitHub experience needed: see [Install](#install) and [No Git? No problem](#no-git-no-problem). Install them together: they share one set of naming and folder conventions and hand off to each other at the right moments.
+Ten Claude skills for designers who work with Figma, code, and clients. No GitHub experience needed: see [Install](#install) and [No Git? No problem](#no-git-no-problem). Install them together: they share one set of naming and folder conventions and hand off to each other at the right moments.
 
 | Skill | What it does | Version |
 |---|---|---|
-| [`project-repo-setup`](skills/project-repo-setup/) | Sets up and health-checks a project's folders and repo: Folders only (no Git), Full or Lite setup, add Git later, read-only audit, health check with impact previews (changes, risk, token savings, undo), dry runs. Full setups also get Spec-Driven `AGENTS.md`, `context/` pack, and `docs/PROGRESS-TRACKER.md`; **Profile F** covers full-stack AI apps; wrap-up offers agent-tooling, anti-slop, optional guardrails, feature maps, and a gated factory loop (default off) | v2.11 |
+| [`project-repo-setup`](skills/project-repo-setup/) | Sets up and health-checks a project's folders and repo: Folders only (no Git), Full or Lite setup, add Git later, read-only audit, health check with impact previews (changes, risk, token savings, undo), dry runs. Full setups also get Spec-Driven `AGENTS.md`, `context/` pack, and `docs/PROGRESS-TRACKER.md`; **Profile F** covers full-stack AI apps; wrap-up offers agent-tooling, anti-slop, optional guardrails, feature maps, and a gated factory loop (default off); asks where session logs should live when there is no GitHub repo | v2.12 |
 | [`meeting-notes`](skills/meeting-notes/) | Turns Fireflies, Granola, or Read AI transcripts, pasted notes, or Figma comments into a structured note, then offers decisions, action items, and open questions as follow-ups; saves a cleaned transcript outside the repo | v1.5 |
 | [`brand-style-profile`](skills/brand-style-profile/) | Analyses Figma files, codebase tokens, brand guides, websites, and images into a reusable style profile and a project `DESIGN.md`, flags Figma/code mismatches, refreshes `context/ui-context.md` when present, then creates matching social posts, UI, marketing, icons, and illustrations | v1.4 |
 | [`security-docs`](skills/security-docs/) | Writes five security documents (rules, auth and permissions, data protection, threat model, pre-launch checklist) in `docs/security/`, then turns one rule at a time into a tested control; Profile F handoff for auth-boundary specs | v1.2 |
 | [`feature-brief`](skills/feature-brief/) | Writes one feature spec in `docs/features/`: objective, scope, non-negotiables, flow, states, rules, implementation units, acceptance criteria, verification checklist (with artifact-type tags). Opens and cites its inputs (or marks the spec Untraced), keeps Figma as the source for visuals, and files open questions and decisions where the project keeps them | v1.4 |
 | [`feature-delivery-loop`](skills/feature-delivery-loop/) | Takes an approved spec through plan, build (one unit at a time), second-pass UI and backend reviews, test (optional runtime verify with feature-map IDs), optional bot-review, verify-artifacts, PR review, optional gated factory-run, and a docs update — including `docs/PROGRESS-TRACKER.md` and `context/` on Full setups; recurring gotchas can be promoted to lint/type/test via optional guardrails recipes. Reviews report first and never edit until you approve | v1.8 |
+| [`session-log`](skills/session-log/) | Logs a work session any time: appends a numbered `## Session N` section to today's file (or creates it) with area, what was done, links and artifacts, decisions, and open items. Saves in `docs/session-logs/`, the workspace, or a Google Drive folder, and never edits earlier sessions | v1.0 |
+| [`decision-log`](skills/decision-log/) | Logs a decision any time: adds a row (Topic, Our rule, Why) to the module or feature table in `docs/decisions/`, or writes a numbered file for a repo-wide decision. Groups related decisions so the folder stays small, shows the draft first, and never renumbers | v1.0 |
+| [`figma-file-setup`](skills/figma-file-setup/) | Organises a Figma Design file the Tuliss way: three-page baseline (Exploration, UI Design on `#1E1E1E`, Local components on `#F5F5F5`), one block per feature with a Section Header and Happy Path, Edge Cases and Error Handling sections, Design Notes, Autoflow arrows, naming and status rules. Inspects first, asks before changing, never deletes | v1.0 |
+| [`figjam-workflow-docs`](skills/figjam-workflow-docs/) | Documents a skill or workflow in FigJam in the detailed flow style (dashed flows with decisions and loops, info tables with note stickies, reference tables), and builds the PNG and PDF separately from an arranged HTML layout, never from a FigJam export. `-melayu` and `-english` suffixes for language versions | v1.0 |
 
 ## Install
 
@@ -17,8 +21,8 @@ Six Claude skills for designers who work with Figma, code, and clients. No GitHu
 
 | Download | Use it for |
 |---|---|
-| [All six skills (plugin)](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/project-workflow-skills-plugin.zip) | Cowork, or any Claude app that installs plugins |
-| [project-repo-setup](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/project-repo-setup.zip) · [meeting-notes](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/meeting-notes.zip) · [brand-style-profile](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/brand-style-profile.zip) · [security-docs](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/security-docs.zip) · [feature-brief](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/feature-brief.zip) · [feature-delivery-loop](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/feature-delivery-loop.zip) | Claude desktop or web app: upload one skill at a time |
+| [All ten skills (plugin)](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/project-workflow-skills-plugin.zip) | Cowork, or any Claude app that installs plugins |
+| [project-repo-setup](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/project-repo-setup.zip) · [meeting-notes](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/meeting-notes.zip) · [brand-style-profile](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/brand-style-profile.zip) · [security-docs](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/security-docs.zip) · [feature-brief](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/feature-brief.zip) · [feature-delivery-loop](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/feature-delivery-loop.zip) · [session-log](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/session-log.zip) · [decision-log](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/decision-log.zip) · [figma-file-setup](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/figma-file-setup.zip) · [figjam-workflow-docs](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/figjam-workflow-docs.zip) | Claude desktop or web app: upload one skill at a time |
 
 Each skill ZIP already includes the shared naming rules and plain-language guide, so a skill uploaded on its own still works.
 
@@ -32,7 +36,7 @@ Without a connected folder, Claude gives you the files to download and tells you
 
 ### Claude Cowork (recommended for designers)
 Cowork can work directly in your project folders, so files land in the right place without any downloading.
-1. Download the **All six skills (plugin)** ZIP.
+1. Download the **All ten skills (plugin)** ZIP.
 2. In Cowork, open the plugins area, choose upload, and pick the ZIP.
 3. When Claude asks for folder access, choose the folder where you keep client projects.
 
@@ -50,7 +54,7 @@ Auto-update only exists in Claude Code. Elsewhere:
 Your projects keep working after an update; the next health check offers any new files.
 
 ## No Git? No problem
-Say "start a new client project" and choose **Folders only**. You get the project folders and docs (to-dos, open questions, decisions) with no Git or GitHub. Meeting notes, brand profiles, security docs, and feature specs all work the same way. If the project later gets code, say "add Git" and your docs move into a repo without being renamed.
+Say "start a new client project" and choose **Folders only**. You get the project folders and docs (to-dos, open questions, decisions) with no Git or GitHub. Meeting notes, brand profiles, security docs, feature specs, session logs, and decision logs all work the same way. Setup asks where session logs should be saved (the workspace `docs/session-logs/` folder, or a Google Drive folder). If the project later gets code, say "add Git" and your docs move into a repo without being renamed.
 
 Setup asks once how familiar you are with Git. If you're new to it, every skill explains in plain words and skips the technical commands. See the [plain-language guide and glossary](skills/project-repo-setup/references/plain-language.md) (Git terms explained with Figma analogies), and [starter prompts](docs/starter-prompts.md) for things to say.
 
@@ -71,6 +75,9 @@ Setup asks once how familiar you are with Git. If you're new to it, every skill 
 7. **Secure the app:** once it has logins, a database, or outside services, say "Write the security docs."
    Claude drafts an app brief from the repo, interviews you one document at a time, and saves them to `docs/security/`. Then "Turn rule R1 into code" makes and tests one control at a time.
 8. **Keep it tidy:** "Health check my repo" every few weeks. It finds drift, oversized docs and images, and safety gaps, and shows the impact of each fix before changing anything.
+9. **Log as you go:** "Log session" at the end of any piece of work, and "Log decision" the moment something is agreed.
+   `session-log` appends a `## Session N` section to today's file without touching earlier sessions. `decision-log` adds a row to the module's table in `docs/decisions/` (one file per module or feature, not one file per decision), or a numbered file for a repo-wide choice. Both show the draft first and save only after you say yes.
+10. **Organise Figma and document flows:** "Set up my Figma file" inspects the file, proposes a mapping, and after your yes sets the page baseline and lays out each feature as a Section Header plus three sections. "Document this skill in FigJam" draws the detailed flow board and builds the PNG and PDF separately.
 
 ## Spec-Driven path (Full setups with code)
 
@@ -101,6 +108,10 @@ security-docs ──writes──▶ docs/security/ · TODO · open questions · 
 feature-brief ──writes──▶ docs/features/ · index lines · open questions · progress (Full)
 feature-delivery-loop ──reads──▶ context/ · spec · DESIGN.md · docs/security/ · PROGRESS-TRACKER
                      ──updates──▶ status table · TODO · session log · PROGRESS-TRACKER
+session-log ──appends──▶ docs/session-logs/ (or the workspace, or a Drive folder) · ## Session N
+decision-log ──adds──▶ docs/decisions/<module-or-feature>.md rows · nnn-short-title.md (repo-wide)
+figma-file-setup ──organises──▶ Figma Design pages · feature blocks · docs/FIGMA-MAP.md
+figjam-workflow-docs ──draws──▶ FigJam flow board; builds ──▶ PNG · PDF · MD (separately, from HTML)
 ```
 
 ## For maintainers

@@ -9,6 +9,7 @@ Used by Step 2 (audit) and Health check mode. All checks are read-only. Skip any
 - Every real top-level folder (workspace and repo) appears in the folder map.
 - The workspace and repo `CLAUDE.md` link to each other.
 - Standard files exist for the setup level (see `profiles.md`, create-when). A missing doc that has become relevant is suggested, e.g. a Figma link with no `FIGMA-MAP.md`, a second UI language with no `GLOSSARY.md`.
+- **Session-log location:** `Session logs:` in `CLAUDE.md` names a local folder that does not exist → **Low**; offer to create it or fix the path. A Google Drive link cannot be checked without a connector: say so and skip. Never flag a missing `Session logs:` line (the default applies).
 - **Setup version:** `Setup: project-repo-setup vX` in `CLAUDE.md` is older than the installed skill → offer to update commands, rules and templates to the current version (show each changed file as a diff).
 - **Spec-Driven gateways (Full only):** repo has Full docs (e.g. `docs/PRD.md`) and is missing root `AGENTS.md`, `docs/PROGRESS-TRACKER.md`, or `context/` → **Low**; offer to add from `templates.md` + `context-pack.md` and add `Agents:` / `Context:` / `Progress:` lines to `CLAUDE.md`. Do not flag on Lite or Folders only (`Git: none`).
 - **Context pack completeness (Full only):** `context/` exists but is missing any of `README.md`, `project-overview.md`, `architecture.md`, `code-standards.md`, `ai-workflow-rules.md`, `ui-context.md`, `progress-tracker.md` → **Low**; offer to add only the missing files from `context-pack.md` without overwriting filled ones.
@@ -109,7 +110,7 @@ Then ask: **Fix all in group / Pick items / Skip.**
 What changed, what was skipped and why, links updated, verification outcome, actual score after, tokens saved, commit name (`health check: <group> – <summary>`). Each group is its own commit, made only after a yes.
 
 ## Record (H5)
-Append to today's session log:
+Append to today's session log (in the `Session logs:` location when `CLAUDE.md` records one):
 ```
 ## Session N - Health check
 - Setup version: vX (skill vY)

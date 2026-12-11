@@ -78,5 +78,21 @@ Things you can say to Claude once the skills are installed. You don't need to na
 - "Fuzz the last stable tag with the factory loop — explore-only, no PRs yet."
 - "Run factory-run on the last release and open fix PRs only if checks pass."
 
+## Session and decision logs
+- "Log session." (any time, after any kind of work)
+- "Log today's session: we reworked the onboarding flow and fixed the export."
+- "Log a decision: managers can reassign leads, agents can't, because agents were taking each other's leads."
+- "Add this to the decisions for [bulk lead assignment]." (it joins that feature's table instead of making a new file)
+- "Log this as a repo-wide decision: main is protected and every change goes through a pull request."
+- "Where are my session logs saved?" (setup asks once; Folders-only projects can use a Google Drive folder)
+
+## Figma and FigJam
+- "Set up my Figma file: [link]. Look first, and show me the plan before you change anything."
+- "Structure [journal feature] on the UI Design page with a Section Header and the three sections."
+- "Rename the frames in this section to the numbering rules and add the status emoji."
+- "Document this skill in FigJam in the detailed flow style, then build the PNG and PDF separately."
+- "Make a Bahasa Melayu version of the flow PNG and PDF." (files get the `-melayu` suffix)
+- "Make an English version of the flow PNG and PDF." (files get the `-english` suffix)
+
 ## Words you might see
 Claude avoids technical terms when you're new to Git, but if one comes up, the [plain-language glossary](../skills/project-repo-setup/references/plain-language.md) explains each one with a Figma comparison.

@@ -5,18 +5,22 @@ description: Set up, audit, or health-check the folders and repo for a project (
 
 # Project repo setup
 
-Version: v2.11 — 2026-11 · Licence: MIT (see `LICENSE`)
+Version: v2.12 — 2026-12 · Licence: MIT (see `LICENSE`)
 
 Turn a project into a workspace (and, when wanted, a repo) that gives Claude and people the right context, and keep it healthy over time. Nothing is created, moved, renamed, or committed without the user's explicit approval. Git and GitHub are optional: **Folders only** works without them, and they can be added later.
 
 ## Works with (Project Workflow Skills)
-This skill is one of six that share `project-repo-setup/references/conventions.md`:
+This skill is one of ten that share `project-repo-setup/references/conventions.md`:
 - **project-repo-setup**: creates the repo, workspace, `CLAUDE.md` and folders the others use.
 - **meeting-notes**: saves notes to `01-meeting-notes/` and feeds decisions, TODOs and open questions into the repo docs.
 - **brand-style-profile**: keeps brand originals in `06-brand-assets/` and builds a reusable style profile for on-brand designs.
 - **security-docs**: writes the five security documents in `docs/security/` and turns their rules into tested controls.
 - **feature-brief**: writes one feature spec in `docs/features/` with its inputs traced.
 - **feature-delivery-loop**: takes an approved spec through plan, build, second-pass reviews, test, PR review and docs.
+- **session-log**: appends today's work to the project's session log as a new `## Session N` section.
+- **decision-log**: records a decision in a module or feature table in `docs/decisions/`, or as a numbered file.
+- **figma-file-setup**: organises a Figma Design file with the Tuliss page baseline and Section Header structure.
+- **figjam-workflow-docs**: documents a workflow in FigJam in the detailed flow style, with PNG and PDF built separately.
 When a handoff below suggests a skill that is not installed, say so in one line and point to https://github.com/fareezidzuan/project-workflow-skills . Never block on it; continue with this skill's own defaults.
 
 ## What this skill does
@@ -124,6 +128,12 @@ Lite defaults: docs inside the repo, daily session logs, solo.
 - **F9 Where will you run Claude?** (multi-select) This computer only / also cloud sessions (web, phone, remote) / teammates' computers. If cloud is chosen and inputs live in a cloud drive, record the drive folder link next to the local path (see `references/impact-tables.md`).
 - **F10 Meeting-note date format:** use the house default if set; otherwise offer `YYMMDD-topic.md` or `YYYYMMDD-topic.md`.
 
+**Session-log location (all setups).** Ask where session logs should be saved when the setup is Folders only, when the GitHub answer is No or Not sure, or when the docs live outside the repo. Otherwise use the default (`docs/session-logs/` in the repo, as in `references/conventions.md`) and do not ask. Options, one question:
+- **Project docs folder (Recommended):** `<Docs>/session-logs/`. In a repo that is `docs/session-logs/`; in Folders only it is `<workspace>/docs/session-logs/`.
+- **Google Drive folder:** ask for the folder path or link, and say that Claude needs a Drive connector to write to it; without one, it gives each session as text to paste.
+- **Another folder:** ask for the path, then repeat it in one line and confirm.
+Record the answer as `Session logs: <path or link>` in the workspace `CLAUDE.md` (and the repo `CLAUDE.md` if there is one) whenever the question was asked. The `session-log` skill reads that line.
+
 Then read `references/profiles.md` and pick the matching profile (A–F).
 
 ### Step 4: Propose the structure as one review table
@@ -145,8 +155,9 @@ Ask: "Do you agree with this organisation?" (Yes / No / Other) and "Are these th
 ### Step 6: Scaffold
 1. Request folder access once for the parent paths. Create only what the table lists.
 2. Write both `CLAUDE.md` files from `references/templates.md`, following the scope rule in `references/conventions.md` (a directory, not a copy of other docs). Always include:
-   - `Setup: project-repo-setup v2.11` (the health check compares this to the installed skill version).
+   - `Setup: project-repo-setup v2.12` (the health check compares this to the installed skill version).
    - `Git: yes`, `Docs: <path>`, and `Explain: <plain | standard>` (see `references/conventions.md` section 0).
+   - `Session logs: <path or Drive link>` when the user was asked where session logs go (see **Session-log location** in Step 3). Omit the line for the default, `<Docs>/session-logs/`.
    - `Repo location:` with the choice and reason, and "Drive safety rules apply" when synced.
    - `Inputs (outside the repo):` local path, plus the cloud-drive link when F9 includes cloud sessions, plus the access-check line.
    - `Assets:` originals in `<workspace>/05-design-files/`, optimised in `<repo asset folder>`.
@@ -195,6 +206,9 @@ Never run install commands or enable paid products without an explicit yes. Skip
 - The app will have logins, a database, a backend or API, or third-party services → "Want to write the security docs now? (security-docs)"
 - **Profile F** → always offer security-docs; then "Fill context/architecture from your stack answers?"; then optional guardrails recipes `realtime-after-membership` / `no-long-ai-in-request`; then first feature via feature-brief (suggest units: auth boundaries → storage/API → UI → jobs/agent tools)
 - A first feature is ready to be specified or built → "Want to write the feature spec, or plan the build? (feature-brief, feature-delivery-loop)"
+- Setup just finished, or the interview settled choices (docs placement, repo location, source of truth) → "Want me to log this session, and log those choices as decisions? (session-log, decision-log)"
+- There is a Figma design file, or Figma is the source of truth → "Want the Figma file organised with the page baseline and feature blocks? (figma-file-setup)"
+- The project has a skill, plugin or workflow that others need to understand → "Want it documented in FigJam, with a PNG and PDF? (figjam-workflow-docs)"
 
 
 ---
@@ -209,14 +223,15 @@ For people who don't use Git or GitHub, or projects with no code. Same approval 
 3. Where should the project folder go? Suggest a synced folder the user already uses (Google Drive, OneDrive, Dropbox), or a local folder; give an OS example. Repeat the full path and confirm.
 4. Meeting-note date format (house default if set; otherwise `YYMMDD-topic.md` or `YYYYMMDD-topic.md`).
 5. Is there a Figma file yet? Yes → `docs/FIGMA-MAP.md` with the link.
+6. Where should session logs be saved? Ask the **Session-log location** question from Step 3: the workspace `docs/session-logs/` folder (recommended), a Google Drive folder, or another folder.
 
-**F-2 Propose** the folder set from `references/conventions.md` section 2 plus `docs/`, as a short tree with one line per folder (not the full Step 4 table unless the user asks). Only the starter docs that fit: `docs/TODO.md`, `docs/OPEN-QUESTIONS.md`, `docs/decisions/`, and `docs/FIGMA-MAP.md` if there is a Figma file. Mark `06-brand-assets/` when the work involves brand.
+**F-2 Propose** the folder set from `references/conventions.md` section 2 plus `docs/`, as a short tree with one line per folder (not the full Step 4 table unless the user asks). Only the starter docs that fit: `docs/TODO.md`, `docs/OPEN-QUESTIONS.md`, `docs/decisions/`, `docs/session-logs/` when logs stay in the workspace, and `docs/FIGMA-MAP.md` if there is a Figma file. Mark `06-brand-assets/` when the work involves brand.
 
 **F-3 Approval:** "Shall I create these folders?" Do nothing until Yes.
 
 **F-4 Create** the folders and the workspace `CLAUDE.md` from `references/templates.md` (Folders only variant). No `.gitignore`, no `git init`, no `.claude/commands/`: commands don't run in every Claude app, so other skills write decision files directly from the template instead.
 
-**F-5 Wrap up** in three lines: what was created, where to drop files (brand files → `06-brand-assets/`, briefs → `04-documents/`), and the Step 8 handoffs. Add: "If this project later gets code, say 'add Git' and I'll set up version history without moving your files around."
+**F-5 Wrap up** in three lines: what was created, where to drop files (brand files → `06-brand-assets/`, briefs → `04-documents/`), and the Step 8 handoffs (including "log this session" and "log a decision"). Add: "If this project later gets code, say 'add Git' and I'll set up version history without moving your files around."
 
 ---
 
@@ -229,7 +244,7 @@ Use when a repo was already set up and the user wants it checked again. Skip the
 - **H3 Report:** one table (# | Group | Finding | Where | Fix | Risk) plus a count per group. Mark findings New or Still open against the last logged health check.
 - **H4 Fix one group at a time:** show the **impact preview** for the group (the parts listed in `references/health-check.md`, leaving out rows that do not apply), then ask Fix all / Pick items / Skip. After fixing, show the result: changes, skipped items and why, links updated, verification outcome, score after, tokens saved, commit name. Moves never deletes; nothing committed without a yes.
 - **Handoff:** if `06-brand-assets/` has files but no `brand-profile.md`, suggest brand-style-profile; if `01-meeting-notes/` is empty but the session logs mention meetings, suggest meeting-notes; if the app has logins, a database, a backend or API, or third-party services but no `docs/security/`, suggest security-docs.
-- **H5 Record:** append a "Health check" section to today's session log with counts, fixed, skipped, and the last history-scanned commit.
+- **H5 Record:** append a "Health check" section to today's session log (in the `Session logs:` location when `CLAUDE.md` records one) with counts, fixed, skipped, and the last history-scanned commit.
 
 ## Upgrade to full setup
 
@@ -237,7 +252,7 @@ Read `CLAUDE.md` to see what Lite recorded. Ask only the Full questions not yet 
 
 ## Add Git later (Folders only → Lite or Full)
 
-Read the workspace `CLAUDE.md`. Ask Lite or Full and only the questions not yet answered. Propose the repo location (default `<workspace>/00-dev/<repo>/`, or a local folder for team work) and a Step 4 table where `docs/` and `DESIGN.md` show Status **Move** into the repo. After approval, move (never copy and delete), update `Git: yes`, `Docs:` and every path in `CLAUDE.md`, then continue with Step 6 and Step 7. Raw files stay in the workspace.
+Read the workspace `CLAUDE.md`. Ask Lite or Full and only the questions not yet answered. Propose the repo location (default `<workspace>/00-dev/<repo>/`, or a local folder for team work) and a Step 4 table where `docs/` and `DESIGN.md` show Status **Move** into the repo. After approval, move (never copy and delete), update `Git: yes`, `Docs:` and every path in `CLAUDE.md`, then continue with Step 6 and Step 7. Raw files stay in the workspace. If `Session logs:` points at a Google Drive folder, leave it there and ask once whether to move the logs into `docs/session-logs/`; never move them without a yes.
 
 ---
 

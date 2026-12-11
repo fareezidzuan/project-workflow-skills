@@ -9,7 +9,7 @@ Replace `<…>` placeholders. Never invent product facts.
 <One or two lines: what the project is and for whom.>
 
 Repo: `<path to repo>` (code map in its CLAUDE.md).
-Setup: project-repo-setup v2.11
+Setup: project-repo-setup v2.12
 Git: yes
 Docs: `<repo>/docs/`   <!-- or the docs path when outside or split -->
 Explain: <plain | standard>
@@ -34,15 +34,16 @@ Workspace names: canonical   <!-- or: legacy (kept by choice) -->
 
 <One or two lines: what the project is and for whom.>
 
-Setup: project-repo-setup v2.11 (folders only)
+Setup: project-repo-setup v2.12 (folders only)
 Git: none   <!-- say "add Git" to set up version history later -->
 Docs: `docs/`   <!-- TODO, open questions, decisions; DESIGN.md sits at this folder's root -->
+Session logs: <`docs/session-logs/` | Google Drive folder link | other path>   <!-- asked during setup; the session-log skill writes here -->
 Explain: <plain | standard>
 Figma: <link | none yet>
 Workspace names: canonical
 
 ## Folder map
-- `docs/` — project docs: `TODO.md`, `OPEN-QUESTIONS.md`, `decisions/`, `FIGMA-MAP.md`
+- `docs/` — project docs: `TODO.md`, `OPEN-QUESTIONS.md`, `decisions/`, `session-logs/` (when logs stay here), `FIGMA-MAP.md`
 - `01-meeting-notes/` — notes and transcripts, `<date format>-topic.md`
 - `02-ideation/` — sketches, moodboards, early ideas
 - `03-media/` — screenshots, photos, reference images
@@ -52,7 +53,7 @@ Workspace names: canonical
 - `09-deprecated/` — retired work, each with DEPRECATED.md
 
 ## Rules
-- Decisions are files in `docs/decisions/` (template below), written directly; there are no slash commands in this setup.
+- Decisions go in `docs/decisions/` (templates below), written directly: a row in the module's topic table, or a numbered file for repo-wide ones. There are no slash commands in this setup; the `decision-log` and `session-log` skills do the same job.
 - No passwords, keys or other credentials anywhere in this folder.
 ```
 
@@ -62,7 +63,7 @@ Workspace names: canonical
 
 <2–3 lines: what it is.>
 
-Setup: project-repo-setup v2.11
+Setup: project-repo-setup v2.12
 Git: yes · Docs: `docs/` · Explain: <plain | standard>
 GitHub Repo: <url | pending> · default branch <main>
 Repo location: <path> (chosen: <reason>). <Drive safety rules apply.>
@@ -176,14 +177,30 @@ Living Spec-Driven handoff. Coding agents read this first every session and upda
 Name files `YYYY-MM-DD.md`. No topic in the file name.
 One file per day. Another session on the same day is appended as a new section.
 
-## Session N - <short topic>
-- Done: what changed (files, frames, decisions)
-- Decisions: links to `docs/decisions/` entries
-- Open: questions and next steps
+## Session N — <short title>
+**Area:** skills, feature or module
+**Done:** what changed (files, frames, decisions)
+**Links and artifacts:** files, Figma links, PRs, exports
+**Decisions:** links to `docs/decisions/` rows or files
+**Open:** questions and next steps
 ```
-Monthly scheme: replace the first two lines with "Name files `<project>-log-MM-YY.md`" and "One file per month."
+Monthly scheme: replace the first two lines with "Name files `<project>-log-MM-YY.md`" and "One file per month.", and add the date to each heading (`## Session N — yyyy-mm-dd — <short title>`).
+If the project keeps its logs in a Google Drive folder instead, the same file name and headings apply there; `CLAUDE.md` records the folder as `Session logs:`.
 
-## Decision file (`docs/decisions/nnn-short-title.md`)
+## Decision topic table (`docs/decisions/<module-or-feature>.md`)
+The default for decisions that belong to a module or feature. One file per module; each decision is a row.
+```markdown
+# <Module or feature>: decisions
+
+<One or two lines: what it is, and where the spec lives.>
+
+| # | Topic | Our rule | Why |
+|---|---|---|---|
+| 1 | <short topic> | **<The rule, core in bold.>** | <The reason.> (approved by <name>, <yyyy-mm-dd>) |
+```
+Rows are numbered from 1 inside the file and never renumbered. A superseded row stays and starts with `Superseded by #n.`. Optional: a `What sources say` column before Our rule, and a `Facts checked` table (Claim · Source) at the end. Details and a worked example are in the `decision-log` skill.
+
+## Decision file (`docs/decisions/nnn-short-title.md`, cross-cutting or repo-wide)
 ```markdown
 # nnn — <Title>
 Status: Proposed | Accepted | Superseded by nnn
