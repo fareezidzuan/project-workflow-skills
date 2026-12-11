@@ -16,6 +16,8 @@ Every project records its docs folder in `CLAUDE.md` as `Docs: <path>`. Skills t
 | **Folders only** (no Git) | `Git: none` | `<workspace>/docs/` | workspace root |
 | No project yet | — | none: show the content in chat, or save where the user says | where the user says |
 
+**Session logs.** The default is `<Docs>/session-logs/` (the repo's `docs/session-logs/`, or `<workspace>/docs/session-logs/` in Folders only). Setup asks where logs should go when the project is Folders only, has no GitHub repo, or keeps its docs outside the repo; the choices are the project docs folder, a Google Drive folder, or another folder. A non-default choice is recorded in `CLAUDE.md` as `Session logs: <path or Drive link>`, and the `session-log` skill writes there. Without that line, the default applies.
+
 Folders only uses the same names inside `docs/` as a repo (section 1), so adding Git later is a move, not a rename. When Claude cannot write to any folder (for example the web app without a connected folder), give the file as a download and say where it belongs.
 
 ## 1. Repo docs naming (`docs/`, inside or outside the repo)
@@ -63,16 +65,21 @@ Core folders keep the same number in every project.
   - Daily: `yyyy-mm-dd.md`, no topic in the name.
   - Monthly: `<project>-log-mm-yy.md`.
   - Another session in the same period is appended as a new `## Session N` section, never a new file.
-- **Decisions:** `docs/decisions/nnn-short-title.md`, numbered in order, never renumbered. Use the folder or a single `DECISIONS.md`, not both; once a single file passes about 20 entries, split it into the folder. Each file uses this template (same as `templates.md`):
-  ```markdown
-  # nnn — <Title>
-  Status: Proposed | Accepted | Superseded by nnn
-  Date: <yyyy-mm-dd> · Approver: <name/role>
-  Context:
-  Options:
-  Decision:
-  Related: <spec / frame link>
-  ```
+  - Section heading: `## Session N — <short title>` (a hyphen instead of the dash is fine when the file already uses it). Earlier sessions are never edited. On the monthly scheme the heading also carries the date.
+  - Location: the section 0 default, or the `Session logs:` path in `CLAUDE.md`, including a Google Drive folder for projects without a repo. One file per day (or month) wherever it lives; update it in place, never keep a copy beside it.
+- **Decisions:** `docs/decisions/` accepts two formats, which can sit side by side. Use the folder or a single `DECISIONS.md`, not both; once a single file passes about 20 entries, split it into the folder.
+  1. **Topic table (default for a module or feature):** `docs/decisions/<module-or-feature>.md`, lowercase kebab-case, named like the matching `docs/features/<name>.md` when the module is a feature. Related decisions are rows in one table with the columns `# | Topic | Our rule | Why`. An optional `What sources say` column (before Our rule) records where sources disagree, and an optional `Facts checked` table at the end records verified facts and what was not verified. Rows are numbered from 1 inside the file, never renumbered, and never reused. A superseded row stays in place and its Our rule cell starts with `Superseded by #n.`. Cite a row as `<file-name> #n` (for example `journal-ke-artikel #3`). Grouping keeps `docs/decisions/` from filling up with tiny files: add to the module's file instead of creating a new one.
+  2. **Standalone file (cross-cutting or repo-wide decisions):** `docs/decisions/nnn-short-title.md`, numbered in order, never renumbered. Use it for decisions that belong to no single module (stack, hosting, branching, licence, naming), or when the project already works in numbered files. Each file uses this template (same as `templates.md`):
+     ```markdown
+     # nnn — <Title>
+     Status: Proposed | Accepted | Superseded by nnn
+     Date: <yyyy-mm-dd> · Approver: <name/role>
+     Context:
+     Options:
+     Decision:
+     Related: <spec / frame link>
+     ```
+  Existing decision files keep their format. Nothing is converted, merged or renumbered unless the user asks. The topic-table template and a worked example are in the `decision-log` skill.
 
 ## 4. Source-of-truth precedence (Figma-first projects)
 Figma for layout, visuals, and final copy · spec (`docs/features/`) for behaviour, rules, and states · `docs/decisions/` overrides both until they are updated · the prototype is never the source of truth.
@@ -95,6 +102,7 @@ Figma for layout, visuals, and final copy · spec (`docs/features/`) for behavio
 
 Feature index lines carry links only (status lives in the status table):
 `- feature-a: spec docs/features/feature-a/ · decisions 011, 015 · Figma: FIGMA-MAP § feature-a`
+Cite a topic-table decision as `<file-name> #n` (for example `decisions feature-a #2, 011`).
 
 Size: warn above 10 KB.
 
