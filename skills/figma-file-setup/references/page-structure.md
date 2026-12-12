@@ -14,6 +14,8 @@ Three pages. The emoji are part of the page name.
 
 Everything else is up to the user: extra pages, other names, other order. Keep what exists; add only what the baseline is missing.
 
+**Optional cover page.** A user who wants a file-browser thumbnail can add a `🖼️ Cover` page (or a frame named `Cover`) above the three baseline pages. It is not part of the baseline, only added after approval (see `cover-thumbnail.md`), and its canvas colour is the user's choice.
+
 **New round of a page.** To start a new round, duplicate the page, rename the old one with ❌, and move it below a `---` divider page. Mark the old page's rows `Superseded` in `docs/FIGMA-MAP.md` and add new rows for the copy (it has new node IDs). Do not delete the old page.
 
 ## 2. Feature block on the UI Design page
@@ -107,6 +109,6 @@ Link format: `https://www.figma.com/design/<file-key>/?node-id=<node-id>`, with 
 
 One row per frame, or per section when the whole section is one state set. When a frame is replaced, mark the old row Superseded and add the new one; never delete history.
 
-## 6. Planned, not yet defined
+## 6. Cover thumbnails
 
-**Cover thumbnails.** A cover thumbnail convention for Figma files (the image shown in the file browser) is planned for a later version of this skill. Until the user supplies one, do not create or change covers.
+The cover thumbnail (the image shown in the file browser) is defined in `cover-thumbnail.md`: a 1920 × 1080 frame, five zones, Dark or Light theme, and four accent colours. It is optional. Do not create or change a cover unless the user asks, and never delete an existing one.

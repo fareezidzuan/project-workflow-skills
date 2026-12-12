@@ -90,6 +90,8 @@ Things you can say to Claude once the skills are installed. You don't need to na
 - "Set up my Figma file: [link]. Look first, and show me the plan before you change anything."
 - "Structure [journal feature] on the UI Design page with a Section Header and the three sections."
 - "Rename the frames in this section to the numbering rules and add the status emoji."
+- "Add a cover thumbnail to this Figma file: dark theme, blue accent, status In Progress." (optional; the file keeps any cover it already has)
+- "Make a FigJam cover for this board with the Linear ticket ENG-18." (any project-management app works, or leave the link out)
 - "Document this skill in FigJam in the detailed flow style, then build the PNG and PDF separately."
 - "Make a Bahasa Melayu version of the flow PNG and PDF." (files get the `-melayu` suffix)
 - "Make an English version of the flow PNG and PDF." (files get the `-english` suffix)

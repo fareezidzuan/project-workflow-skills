@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.0 — 2026-12-12
+Cover thumbnail standard for Figma and FigJam files, added to figma-file-setup.
+
+- **figma-file-setup v1.1:** new `references/cover-thumbnail.md`: a 1920×1080 cover (120 px safe margin, Inter Bold 112 heading, Semi Bold 30–32 pills, readable at a quarter to a sixth of its size); optional `🖼️ Cover` page or `Cover` frame above the three baseline pages; five zones (96×96 logo slot, project-management link in the form `Tool: KEY-123` for Jira, Plane, Linear, Notion, GitHub Issues or any tracker, status pill with six statuses, heading of at most two lines, badges for the deliverable type); Figma Design look (96 px line grid, blue selection box, one cursor) versus FigJam look (32 px dot grid, purple selection box, three cursors); Dark or Light theme with an Orange (default), Green, Blue or Purple accent; a four-step usage workflow ending in **Set as thumbnail**. New optional workflow step 9 (Verify is now step 10), an offer after the page baseline, and guardrails: never invent a ticket ID or status, never add or replace a cover without a yes, never delete an existing one. `page-structure.md` now points to the cover reference instead of listing covers as planned.
+- **README** updated. Plugin version `1.16.0`. Other skills unchanged.
+
 ## 1.15.0 — 2026-12-11
 Four new skills: session and decision logging, Figma file organisation, and FigJam workflow documentation. Now ten skills.
 
