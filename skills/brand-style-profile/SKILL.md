@@ -86,7 +86,7 @@ Record in the profile: version (`v01`, `v02`…), date, and a change-log line.
 - If diagram-design is installed (if not, skip this without a word): `DESIGN.md` is saved → offer "Use this brand for diagrams too? (diagram-design)". On yes, give it the colours and fonts from `DESIGN.md` directly (its folder search does not look for that file). Let it show its mapping, save a named profile for this project and add the `.diagram-design` file, each after the user's yes. In a public repo, use a profile name that does not identify the client. Rules: `conventions.md` §8.
 
 ### 6. Update
-When the user corrects something ("our blue is darker", "never use rounded icons"), update all copies, bump the version, and add a change-log line. Never silently overwrite an Exact value with an Estimated one. If the project has a `.diagram-design` file, offer to update the diagram profile too (`conventions.md` §8).
+When the user corrects something ("our blue is darker", "never use rounded icons"), update all copies, bump the version, and add a change-log line. Never silently overwrite an Exact value with an Estimated one. If the project's `.diagram-design` file names a profile other than `default`, first check that diagram-design is in the list of available skills (the file alone does not mean it is installed). If it is, offer to update that profile too; if not, skip this without a word (`conventions.md` §8).
 
 ## Mode 2: Create from the profile
 
