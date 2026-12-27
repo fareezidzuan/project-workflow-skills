@@ -5,7 +5,7 @@ description: Write or update one feature spec in docs/features/ (objective, scop
 
 # Feature brief
 
-Version: v1.4 — 2026-11 · Licence: MIT
+Version: v1.5 — 2026-12 · Licence: MIT
 
 Triggers: feature brief, feature spec, brief this feature, write the spec for …, define acceptance criteria, turn this into something buildable, update the spec.
 

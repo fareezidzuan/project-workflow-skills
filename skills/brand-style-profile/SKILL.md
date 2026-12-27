@@ -5,7 +5,7 @@ description: "Analyse brand and design assets (Figma, codebase tokens, images, b
 
 # Brand style profile
 
-Version: v1.4 — 2026-11 · Licence: MIT
+Version: v1.5 — 2026-12 · Licence: MIT
 
 Triggers: analyse our brand, build a style profile, learn our design style, make a variant of this, design this in our style, update the brand profile, write our DESIGN.md, pull tokens from Figma or code, check Figma against code.
 

@@ -5,7 +5,7 @@ description: Set up, audit, or health-check the folders and repo for a project (
 
 # Project repo setup
 
-Version: v2.12 — 2026-12 · Licence: MIT (see `LICENSE`)
+Version: v2.13 — 2026-12 · Licence: MIT (see `LICENSE`)
 
 Turn a project into a workspace (and, when wanted, a repo) that gives Claude and people the right context, and keep it healthy over time. Nothing is created, moved, renamed, or committed without the user's explicit approval. Git and GitHub are optional: **Folders only** works without them, and they can be added later.
 
@@ -155,7 +155,7 @@ Ask: "Do you agree with this organisation?" (Yes / No / Other) and "Are these th
 ### Step 6: Scaffold
 1. Request folder access once for the parent paths. Create only what the table lists.
 2. Write both `CLAUDE.md` files from `references/templates.md`, following the scope rule in `references/conventions.md` (a directory, not a copy of other docs). Always include:
-   - `Setup: project-repo-setup v2.12` (the health check compares this to the installed skill version).
+   - `Setup: project-repo-setup v2.13` (the health check compares this to the installed skill version).
    - `Git: yes`, `Docs: <path>`, and `Explain: <plain | standard>` (see `references/conventions.md` section 0).
    - `Session logs: <path or Drive link>` when the user was asked where session logs go (see **Session-log location** in Step 3). Omit the line for the default, `<Docs>/session-logs/`.
    - `Repo location:` with the choice and reason, and "Drive safety rules apply" when synced.
