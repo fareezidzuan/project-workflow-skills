@@ -5,7 +5,7 @@ description: Set up, audit, or health-check the folders and repo for a project (
 
 # Project repo setup
 
-Version: v2.12 — 2026-12 · Licence: MIT (see `LICENSE`)
+Version: v2.13 — 2026-12 · Licence: MIT (see `LICENSE`)
 
 Turn a project into a workspace (and, when wanted, a repo) that gives Claude and people the right context, and keep it healthy over time. Nothing is created, moved, renamed, or committed without the user's explicit approval. Git and GitHub are optional: **Folders only** works without them, and they can be added later.
 
@@ -155,7 +155,7 @@ Ask: "Do you agree with this organisation?" (Yes / No / Other) and "Are these th
 ### Step 6: Scaffold
 1. Request folder access once for the parent paths. Create only what the table lists.
 2. Write both `CLAUDE.md` files from `references/templates.md`, following the scope rule in `references/conventions.md` (a directory, not a copy of other docs). Always include:
-   - `Setup: project-repo-setup v2.12` (the health check compares this to the installed skill version).
+   - `Setup: project-repo-setup v2.13` (the health check compares this to the installed skill version).
    - `Git: yes`, `Docs: <path>`, and `Explain: <plain | standard>` (see `references/conventions.md` section 0).
    - `Session logs: <path or Drive link>` when the user was asked where session logs go (see **Session-log location** in Step 3). Omit the line for the default, `<Docs>/session-logs/`.
    - `Repo location:` with the choice and reason, and "Drive safety rules apply" when synced.
@@ -205,6 +205,7 @@ Never run install commands or enable paid products without an explicit yes. Skip
 - Brand files, a brand guide, or a Figma design system exist → "Want a brand style profile for on-brand designs? (brand-style-profile)"
 - The app will have logins, a database, a backend or API, or third-party services → "Want to write the security docs now? (security-docs)"
 - **Profile F** → always offer security-docs; then "Fill context/architecture from your stack answers?"; then optional guardrails recipes `realtime-after-membership` / `no-long-ai-in-request`; then first feature via feature-brief (suggest units: auth boundaries → storage/API → UI → jobs/agent tools)
+- If diagram-design is installed (if not, skip this without a word): `docs/ARCHITECTURE.md` is filled in, not placeholders → "Want a one-page architecture diagram? (diagram-design)". Rules: `references/conventions.md` section 8.
 - A first feature is ready to be specified or built → "Want to write the feature spec, or plan the build? (feature-brief, feature-delivery-loop)"
 - Setup just finished, or the interview settled choices (docs placement, repo location, source of truth) → "Want me to log this session, and log those choices as decisions? (session-log, decision-log)"
 - There is a Figma design file, or Figma is the source of truth → "Want the Figma file organised with the page baseline and feature blocks? (figma-file-setup)"
@@ -243,7 +244,7 @@ Use when a repo was already set up and the user wants it checked again. Skip the
 - **H2 Check (read-only), four groups:** A structure drift, B naming, C safety, D size (docs and assets).
 - **H3 Report:** one table (# | Group | Finding | Where | Fix | Risk) plus a count per group. Mark findings New or Still open against the last logged health check.
 - **H4 Fix one group at a time:** show the **impact preview** for the group (the parts listed in `references/health-check.md`, leaving out rows that do not apply), then ask Fix all / Pick items / Skip. After fixing, show the result: changes, skipped items and why, links updated, verification outcome, score after, tokens saved, commit name. Moves never deletes; nothing committed without a yes.
-- **Handoff:** if `06-brand-assets/` has files but no `brand-profile.md`, suggest brand-style-profile; if `01-meeting-notes/` is empty but the session logs mention meetings, suggest meeting-notes; if the app has logins, a database, a backend or API, or third-party services but no `docs/security/`, suggest security-docs.
+- **Handoff:** if `06-brand-assets/` has files but no `brand-profile.md`, suggest brand-style-profile; if `01-meeting-notes/` is empty but the session logs mention meetings, suggest meeting-notes; if the app has logins, a database, a backend or API, or third-party services but no `docs/security/`, suggest security-docs; if diagram-design is installed, `docs/ARCHITECTURE.md` is filled in and `docs/diagrams/architecture.html` does not exist, suggest an architecture diagram (diagram-design; rules in `references/conventions.md` section 8).
 - **H5 Record:** append a "Health check" section to today's session log (in the `Session logs:` location when `CLAUDE.md` records one) with counts, fixed, skipped, and the last history-scanned commit.
 
 ## Upgrade to full setup

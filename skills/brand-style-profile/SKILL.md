@@ -5,7 +5,7 @@ description: "Analyse brand and design assets (Figma, codebase tokens, images, b
 
 # Brand style profile
 
-Version: v1.4 — 2026-11 · Licence: MIT
+Version: v1.5 — 2026-12 · Licence: MIT
 
 Triggers: analyse our brand, build a style profile, learn our design style, make a variant of this, design this in our style, update the brand profile, write our DESIGN.md, pull tokens from Figma or code, check Figma against code.
 
@@ -83,9 +83,10 @@ Record in the profile: version (`v01`, `v02`…), date, and a change-log line.
 **Handoffs:**
 - No project workspace (no `CLAUDE.md`, no `06-brand-assets/`) → offer "Set up the project workspace first? (project-repo-setup)"; if declined, save the backup file where the user says.
 - Brand decisions came from a meeting → offer "Log the meeting too? (meeting-notes)".
+- If diagram-design is installed (if not, skip this without a word): `DESIGN.md` is saved → offer "Use this brand for diagrams too? (diagram-design)". On yes, give it the colours and fonts from `DESIGN.md` directly (its folder search does not look for that file). Let it show its mapping, save a named profile for this project and add the `.diagram-design` file, each after the user's yes. In a public repo, use a profile name that does not identify the client. Rules: `conventions.md` §8.
 
 ### 6. Update
-When the user corrects something ("our blue is darker", "never use rounded icons"), update all copies, bump the version, and add a change-log line. Never silently overwrite an Exact value with an Estimated one.
+When the user corrects something ("our blue is darker", "never use rounded icons"), update all copies, bump the version, and add a change-log line. Never silently overwrite an Exact value with an Estimated one. If the project's `.diagram-design` file names a profile other than `default`, first check that diagram-design is in the list of available skills (the file alone does not mean it is installed). If it is, offer to update that profile too; if not, skip this without a word (`conventions.md` §8).
 
 ## Mode 2: Create from the profile
 

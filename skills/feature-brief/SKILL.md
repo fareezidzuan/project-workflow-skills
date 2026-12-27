@@ -5,7 +5,7 @@ description: Write or update one feature spec in docs/features/ (objective, scop
 
 # Feature brief
 
-Version: v1.4 — 2026-11 · Licence: MIT
+Version: v1.5 — 2026-12 · Licence: MIT
 
 Triggers: feature brief, feature spec, brief this feature, write the spec for …, define acceptance criteria, turn this into something buildable, update the spec.
 
@@ -80,6 +80,7 @@ No project yet: skip follow-ups and say they can be run once the project exists.
 - The spec came from a meeting with no note yet → offer "Log the meeting too? (meeting-notes)".
 - The feature adds logins, roles, stored data or a third-party service → offer "Write or update the security docs for this? (security-docs)".
 - The feature needs tokens or components that `DESIGN.md` does not have → offer "Update the style profile and DESIGN.md? (brand-style-profile)".
+- If diagram-design is installed (if not, skip this without a word): the numbered steps of the saved user flow include a decision or more than one role (error paths alone do not count) → offer "Draw this flow as a one-page diagram? (diagram-design)". The diagram shows the numbered steps, including every decision and every point where the flow stops; a separate list of error paths stays in the spec. Link it under User flow. Rules: `conventions.md` §8.
 - The user approves the spec and wants to build → offer "Plan the build? (feature-delivery-loop)".
 - Full/code with runtime checks and no `docs/FEATURE-MAP.md` → offer "Draft a feature map for runtime verify? (project-repo-setup verification)".
 

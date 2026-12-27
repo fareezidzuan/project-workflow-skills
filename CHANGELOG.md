@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17.0 — 2026-12-28
+Optional link to the diagram-design plugin, and labelled groups in the workflow PNG.
+
+- **conventions.md:** new section 8, Diagrams (optional): offer [diagram-design](https://github.com/cathrynlavery/diagram-design) only when it is installed, save diagrams in `docs/diagrams/`, ask which brand to use when the project has no `.diagram-design` file and save the answer in it, and look at the rendered image before showing it. Nothing is bundled or required.
+- **brand-style-profile v1.5:** after saving `DESIGN.md`, offers to use the same brand for diagrams. A later brand correction offers to update that profile too.
+- **feature-brief v1.5:** offers a one-page diagram when the numbered steps of a saved user flow include a decision or more than one role.
+- **project-repo-setup v2.13:** offers an architecture diagram once `docs/ARCHITECTURE.md` is filled in, after setup or in a health check. Version stamps updated.
+- **figjam-workflow-docs v1.1:** the big picture in the PNG and PDF groups its boxes by when they run, with one arrow per group. Small indigo text and badges use `#4F46E5` for contrast. FigJam boards are unchanged.
+- **README** updated. Plugin version `1.17.0`. Other skills unchanged.
+
 ## 1.16.0 — 2026-12-12
 Cover thumbnail standard for Figma and FigJam files, added to figma-file-setup.
 

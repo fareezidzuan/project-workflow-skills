@@ -5,7 +5,7 @@ description: Document a skill, plugin or workflow in FigJam in the detailed Tuli
 
 # FigJam workflow docs
 
-Version: v1.0 — 2026-12 · Licence: MIT
+Version: v1.1 — 2026-12 · Licence: MIT
 
 Triggers: document this in FigJam, draw the flow for this skill, FigJam workflow, map this workflow, flow PNG, flow PDF, export the flow, document the plugin, Malay version of the flow, English version of the flow.
 

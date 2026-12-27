@@ -6,6 +6,7 @@ The PNG and PDF are built from HTML, not exported from FigJam. The layout is the
 
 1. **Header:** small uppercase kicker (the project or plugin name), the title (`<name> and the <plugin> flow (v<version>)`), and a short lede paragraph: what it is, where it lives, what it never does.
 2. **The big picture:** one white card holding a diagram of the whole flow, drawn with positioned boxes and elbow connectors. It is a simplified version of the board's main flow: the user, the inputs, each skill, the files they write and read, and the outputs. Dashed connectors mean optional or conditional links. A legend under it explains the box colours and the dashed line, with a one-sentence note on what repeats.
+   **Group the boxes** when there are more than eight, or when they run at different times. Use two to four labelled groups, named for when their boxes run (for example Set up · When they apply · Every feature · Any time). A group label replaces a box that only says when, such as "Any time". When every box in a group shares the same arrow, draw one arrow to the group and one from it, not one per box.
 3. **Inside the skill(s):** a grid of numbered step cards (three columns), one card per step, with the step name and one or two plain sentences. For a plugin with several skills, one grid per skill. An Output note follows each grid.
 4. **Files:** a table (File · Holds · Written by · Read by). Add a second small block when something needs a map (for example folder-to-project mapping) as cards.
 5. **What changed** (for updates): a table of the skills touched and the change.
@@ -20,21 +21,24 @@ Leave out a section that does not apply. Keep the order of the rest.
 | Token | Value |
 |---|---|
 | Page background | `#F8FAFC`, text `#0F172A`, font Inter (fallback Helvetica Neue, Arial) |
-| Kicker | 13 px, bold, uppercase, tracked, `#6366F1` |
+| Kicker | 13 px, bold, uppercase, tracked, `#4F46E5` |
 | Title | 44 px bold, tight tracking |
 | Cards | White, 1 px `#E2E8F0` border, radius 16 to 18, padding 18 to 24 |
 | Diagram boxes | radius 14, 2 px border. Skill: fill `#EEF2FF`, border `#6366F1`. File: `#ECFDF5` / `#10B981`. Person or start: `#FEF3C7` / `#F59E0B`, pill shape. Terminal output: `#0F172A` with white text, pill shape. Optional: `#F8FAFC`, dashed `#94A3B8` |
+| Groups | Behind the boxes: fill `#F1F5F9`, 1 px `#E2E8F0` border, radius 16, padding 20 to 24. Label at the top left, inside: 12 px bold, uppercase, tracked, `#475569` |
 | Connectors | 2 px `#475569`, rounded elbows; dashed for optional; labels in small white pills with a light border |
-| Step number | 34 px circle, `#6366F1`, white bold number |
+| Step number | 34 px circle, `#4F46E5`, white bold number |
 | Tables | White, `#E2E8F0` borders, header `#EEF2FF` with `#3730A3` uppercase 13 px text; code in 13 px mono on `#F1F5F9` |
 | Callout | `#FFFBEB`, 1 px `#FCD34D`, text `#78350F` |
+
+Use `#6366F1` for borders only. Small text in it, or on it (badges, step numbers), falls just under the 4.5:1 contrast minimum; `#4F46E5` passes.
 
 Print styles: `-webkit-print-color-adjust: exact; print-color-adjust: exact`.
 
 ## 3. Build steps
 
 1. Write the content once (the `<name>-flow.md` source). Generate the HTML from it with a small script, so a second language only needs the text replaced. Keep the layout identical across languages.
-2. Place the diagram boxes on a fixed grid (columns for inputs, skill, files, outputs; rows for alternatives) and draw connectors as SVG paths between box edges with rounded elbows. Put labels at the middle of the longest segment. Do not let a connector cross a box.
+2. Place the diagram boxes on a fixed grid (columns for inputs, skill, files, outputs; rows for alternatives) and draw connectors as SVG paths between box edges with rounded elbows. Put labels at the middle of the longest segment. Do not let a connector cross a box. A connector may start or end on a group's edge.
 3. Render with headless Chrome or Chromium. Example with `puppeteer-core` (set the browser path for your system):
    ```js
    const p = require('puppeteer-core');
@@ -63,4 +67,4 @@ Print styles: `-webkit-print-color-adjust: exact; print-color-adjust: exact`.
 
 ## 5. Check before delivery
 
-Open the PNG at full size and scroll it: no text cut off, no box overlapping another, every connector ends on a box, tables not overflowing, the right language throughout, the status bar present. Open the PDF's page and compare. If anything is wrong, fix the HTML and render again; do not patch the image.
+Open the PNG at full size and scroll it: no text cut off, no box overlapping another, every connector ends on a box or a group, every box inside its group and inside the card, tables not overflowing, the right language throughout, the status bar present. Open the PDF's page and compare. If anything is wrong, fix the HTML and render again; do not patch the image.
