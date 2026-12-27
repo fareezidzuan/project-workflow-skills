@@ -205,6 +205,7 @@ Never run install commands or enable paid products without an explicit yes. Skip
 - Brand files, a brand guide, or a Figma design system exist → "Want a brand style profile for on-brand designs? (brand-style-profile)"
 - The app will have logins, a database, a backend or API, or third-party services → "Want to write the security docs now? (security-docs)"
 - **Profile F** → always offer security-docs; then "Fill context/architecture from your stack answers?"; then optional guardrails recipes `realtime-after-membership` / `no-long-ai-in-request`; then first feature via feature-brief (suggest units: auth boundaries → storage/API → UI → jobs/agent tools)
+- If diagram-design is installed (if not, skip this without a word): `docs/ARCHITECTURE.md` is filled in, not placeholders → "Want a one-page architecture diagram? (diagram-design)". Rules: `references/conventions.md` section 8.
 - A first feature is ready to be specified or built → "Want to write the feature spec, or plan the build? (feature-brief, feature-delivery-loop)"
 - Setup just finished, or the interview settled choices (docs placement, repo location, source of truth) → "Want me to log this session, and log those choices as decisions? (session-log, decision-log)"
 - There is a Figma design file, or Figma is the source of truth → "Want the Figma file organised with the page baseline and feature blocks? (figma-file-setup)"
