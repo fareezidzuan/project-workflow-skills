@@ -59,6 +59,12 @@ In a Claude app, add each one from its own page: [Project Workflow Skills](#inst
 
 Skip either one and nothing breaks: the offers just don't appear. Diagram Design is made by [Cathryn Lavery](https://github.com/cathrynlavery/diagram-design) (MIT) and isn't affiliated with this project. The three were tested together in Claude Code.
 
+## Why I built it
+
+I'm a designer who builds with Claude, and each of my projects was organised a little differently. Meeting notes were in folder 01 on one and folder 04 on another, and some decisions were written down in two places. I took the parts that worked and turned them into one skill, so my next project could start tidy. The rest grew from there.
+
+I like to see what's coming before anything changes, so every skill shows you a draft or a plan first, then waits for your yes. I also wanted other designers to use it, so you don't need Git to start.
+
 ## What you get
 
 Install them together: they share one set of naming and folder conventions, and hand off to each other at the right moments.
