@@ -1,6 +1,6 @@
 {
   "name": "project-workflow-skills",
-  "version": "1.17.3",
+  "version": "1.17.4",
   "description": "Ten skills that take a design project from kickoff call to finished feature: project setup and health checks, meeting notes, brand profiles, security docs, feature specs, a build-and-review loop, session and decision logs, Figma file setup and FigJam flow docs. Plain files you own. No Git needed. Nothing saved until you say yes. Supercharge it with project-design-kraf for scored design reviews and diagram-design for branded diagrams.",
   "author": { "name": "Fareez" },
   "license": "MIT",

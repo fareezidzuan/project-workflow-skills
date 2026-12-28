@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.4 — 2026-12-28
+The workflow PNG rules now settle what Claude used to guess.
+
+- **figjam-workflow-docs v1.2:** small flows (five boxes or fewer) get no groups, flows of six to eight only when their boxes run at different times, and the start and end pills always sit inside a group. New rules for box text, the NEW tag, arrowheads, arrow labels and the note under the legend, and colours for decisions and failed steps. FigJam boards are unchanged.
+- Plugin version `1.17.4`. Other skills unchanged.
+
 ## 1.17.3 — 2026-12-28
 A new front page that shows what you get, alone or with two add-on plugins.
 
