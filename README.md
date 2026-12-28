@@ -1,6 +1,87 @@
+<div align="center">
+
 # Project Workflow Skills
 
-Ten Claude skills for designers who work with Figma, code, and clients. No GitHub experience needed: see [Install](#install) and [No Git? No problem](#no-git-no-problem). Install them together: they share one set of naming and folder conventions and hand off to each other at the right moments.
+**Ten Claude skills that take a design project from kickoff call to finished feature.<br>Plain files you own. No Git needed. Nothing saved until you say yes.**
+
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffareezidzuan%2Fproject-workflow-skills%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&color=4F46E5)](CHANGELOG.md)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-555555?style=flat-square)](LICENSE)
+
+[Supercharge it](#supercharge-it) · [What you get](#what-you-get) · [Install](#install) · [Start a project](#getting-started-one-project-start-to-finish) · [Changelog](CHANGELOG.md)
+
+<img src="docs/images/one-brand-file-three-plugins.png" width="900" alt="Set up, brand, spec, then build and review. The brand is saved once in DESIGN.md. Diagram Design uses it to draw the architecture and the user flow. Project Design Kraf uses it for direction, type, motion and a scored UI review.">
+
+</div>
+
+Say what you need, the way you'd say it to a teammate:
+
+- *"Start a new client project for a café."*
+- *"Turn my last Granola call into meeting notes."*
+- *"Build a brand style profile from this brand guide."*
+- *"Write the spec for leave requests."*
+- *"What's next on this feature?"*
+
+Claude picks the skill, shows you a draft, and saves it in the right folder once you say yes.
+
+**New to GitHub?** You don't need an account, Git, or the terminal. [Download the ZIP](https://github.com/fareezidzuan/project-workflow-skills/releases/latest/download/project-workflow-skills-plugin.zip) and follow the [steps for your Claude app](#install).
+
+## Supercharge it
+
+The ten skills work on their own. Add two free plugins, and the brand you save once also guides your design reviews and styles your diagrams.
+
+| When you… | This pack alone | Supercharged |
+|---|---|---|
+| **Save a brand** | Colours, type and rules in `DESIGN.md` | It also becomes your diagram style, and the standard your reviews are checked against |
+| **Write a spec** | The user flow as a numbered list | **Diagram Design** draws it on one page when it branches |
+| **Set up a repo** | The architecture in words | **Diagram Design** draws it on one page |
+| **Review a screen** | Findings and a verdict, inside the build loop | **Project Design Kraf** scores each area and checks it against your brand |
+| **Choose type or motion** | The values you saved | **Project Design Kraf** adds a type scale, easing and springs for web, SwiftUI and Expo |
+
+Claude offers the diagrams at the right moment. For a review, just ask: *"Review the design of this screen."*
+
+Install all three in Claude Code (2.1.275 or later):
+
+```bash
+claude plugin install project-workflow-skills --marketplace fareezidzuan/project-workflow-skills
+claude plugin install project-design-kraf --marketplace fareezidzuan/project-design-kraf
+claude plugin install diagram-design --marketplace cathrynlavery/diagram-design
+```
+
+In a Claude app, add each one from its own page: [Project Workflow Skills](#install) · [Project Design Kraf](https://github.com/fareezidzuan/project-design-kraf#install) · [Diagram Design](https://github.com/cathrynlavery/diagram-design#install-in-the-claude-desktop-app).
+
+<div align="center">
+
+<img src="docs/images/example-user-flow.png" width="640" alt="A swimlane diagram of a leave request: the employee picks dates, the system checks the balance, and the manager approves, rejects or asks for other dates.">
+<br>
+<sub>A real result: the user flow from a sample spec, drawn with feature-brief and Diagram Design.</sub>
+
+</div>
+
+Skip either one and nothing breaks: the offers just don't appear. Diagram Design is made by [Cathryn Lavery](https://github.com/cathrynlavery/diagram-design) (MIT) and isn't affiliated with this project. The three were tested together in Claude Code.
+
+## What you get
+
+Install them together: they share one set of naming and folder conventions, and hand off to each other at the right moments.
+
+| Skill | What it does |
+|---|---|
+| **Set up** | |
+| [`project-repo-setup`](skills/project-repo-setup/) | Sets up a tidy project folder or repo, and checks its health whenever you ask |
+| **When you need them** | |
+| [`meeting-notes`](skills/meeting-notes/) | Turns a transcript into notes, decisions and to-dos |
+| [`brand-style-profile`](skills/brand-style-profile/) | Saves your colours, type and rules in one `DESIGN.md`, then makes designs that follow it |
+| [`security-docs`](skills/security-docs/) | Writes five security documents, then turns one rule at a time into a tested control |
+| [`figma-file-setup`](skills/figma-file-setup/) | Organises a Figma file: three pages, one block per feature, an optional cover |
+| **Every feature** | |
+| [`feature-brief`](skills/feature-brief/) | Writes one clear spec per feature, ready to build from |
+| [`feature-delivery-loop`](skills/feature-delivery-loop/) | Plans, builds, reviews, tests and documents a feature, one small step at a time |
+| **Any time** | |
+| [`session-log`](skills/session-log/) | Adds what you did to today's log |
+| [`decision-log`](skills/decision-log/) | Records what you agreed and why, in one table per feature |
+| [`figjam-workflow-docs`](skills/figjam-workflow-docs/) | Draws a workflow in FigJam, and builds a separate PNG and PDF |
+
+<details>
+<summary><b>Everything each skill does</b>, with version numbers</summary>
 
 | Skill | What it does | Version |
 |---|---|---|
@@ -15,7 +96,13 @@ Ten Claude skills for designers who work with Figma, code, and clients. No GitHu
 | [`figma-file-setup`](skills/figma-file-setup/) | Organises a Figma Design file the Tuliss way: three-page baseline (Exploration, UI Design on `#1E1E1E`, Local components on `#F5F5F5`), one block per feature with a Section Header and Happy Path, Edge Cases and Error Handling sections, Design Notes, Autoflow arrows, naming and status rules, plus an optional 1920×1080 cover thumbnail (logo, project-management link, status, two-line heading, badges; Dark or Light; Orange, Green, Blue or Purple accent). Inspects first, asks before changing, never deletes | v1.2 |
 | [`figjam-workflow-docs`](skills/figjam-workflow-docs/) | Documents a skill or workflow in FigJam in the detailed flow style (dashed flows with decisions and loops, info tables with note stickies, reference tables), and builds the PNG and PDF separately from an arranged HTML layout, never from a FigJam export. `-melayu` and `-english` suffixes for language versions | v1.1 |
 
-**Works well with:** [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (a separate plugin, MIT). When it is installed, `brand-style-profile`, `feature-brief` and `project-repo-setup` offer to use it for branded one-page diagrams. Nothing changes without it.
+</details>
+
+## When *not* to use it
+
+- **A one-off question or a single file** → just ask Claude. You don't need a project folder.
+- **Tasks with owners and due dates** → Linear, Jira or Plane. This pack keeps a plain to-do file.
+- **A team repo with its own rules** → run only the read-only audit. It reports and changes nothing.
 
 ## Install
 
