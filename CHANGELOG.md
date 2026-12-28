@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17.3 — 2026-12-28
+A new front page that shows what you get, alone or with two add-on plugins.
+
+- **README:** a shorter opening with a picture and example requests, and a "Supercharge it" section. It compares this pack alone with this pack plus project-design-kraf and diagram-design, and gives the commands to install all three. The full skills table now folds under "Everything each skill does". The rest of the page is unchanged.
+- **Plugin descriptions:** shorter, in plain words.
+- No skill changed. Plugin version `1.17.3`.
+
 ## 1.17.2 — 2026-12-28
 Two shorter skill descriptions, and the right steps for updating by hand in Claude Code.
 

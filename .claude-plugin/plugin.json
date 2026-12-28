@@ -1,7 +1,7 @@
 {
   "name": "project-workflow-skills",
-  "version": "1.17.2",
-  "description": "Claude skills for designers and Spec-Driven full setups: set up and health-check project repos and workspaces (including Profile F, anti-slop through a gated factory loop that stays off by default), turn meetings into structured notes, build brand style profiles, write and test security documents, and write feature specs then take them through a plan, one-unit build, optional bot-review, runtime verify, verify-artifacts, optional factory-run, and docs loop that can promote lessons to lint (with AGENTS.md, context/ pack, and progress tracker on Full). Also log work sessions and decisions in tidy, append-only files (decision tables grouped by module or feature), organise Figma Design files with the Tuliss page and Section Header structure, and document workflows in FigJam with separately built PNG and PDF exports. Shared conventions keep everything consistent.",
+  "version": "1.17.3",
+  "description": "Ten skills that take a design project from kickoff call to finished feature: project setup and health checks, meeting notes, brand profiles, security docs, feature specs, a build-and-review loop, session and decision logs, Figma file setup and FigJam flow docs. Plain files you own. No Git needed. Nothing saved until you say yes. Supercharge it with project-design-kraf for scored design reviews and diagram-design for branded diagrams.",
   "author": { "name": "Fareez" },
   "license": "MIT",
   "keywords": ["design", "figma", "workflow", "meeting-notes", "brand", "repo-setup", "security", "feature-spec", "delivery", "spec-driven", "agents", "full-stack-ai", "agent-tooling", "anti-slop", "guardrails", "verification", "feature-map", "factory-loop", "session-log", "decision-log", "figjam", "documentation"]
