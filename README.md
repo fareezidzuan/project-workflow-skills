@@ -37,7 +37,7 @@ The ten skills work on their own. Add two free plugins, and the brand you save o
 | **Review a screen** | Findings and a verdict, inside the build loop | **Project Design Kraf** scores each area and checks it against your brand |
 | **Choose type or motion** | The values you saved | **Project Design Kraf** adds a type scale, easing and springs for web, SwiftUI and Expo |
 
-Claude offers the diagrams at the right moment. For a review, just ask: *"Review the design of this screen."*
+Claude offers the diagrams at the right moment. For a review, just ask: *"Use ui-review on this screen."*
 
 Install all three in Claude Code (2.1.275 or later):
 
