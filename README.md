@@ -44,7 +44,7 @@ Cowork can work directly in your project folders, so files land in the right pla
 
 ### Claude Code (terminal)
 - `/plugin marketplace add fareezidzuan/project-workflow-skills`, then `/plugin install project-workflow-skills@project-workflow-skills`.
-- **Updates:** in `/plugin` → **Marketplaces**, select this marketplace and choose **Enable auto-update**. Or update by hand with `/plugin marketplace update project-workflow-skills`.
+- **Updates:** in `/plugin` → **Marketplaces**, select this marketplace and choose **Enable auto-update**. To update by hand, run `claude plugin marketplace update project-workflow-skills` and then `claude plugin update project-workflow-skills@project-workflow-skills` in your terminal, and start a new session. The first command only refreshes the list.
 
 Menu names in the Claude apps change from time to time. If a step doesn't match what you see, search the Claude help centre for "upload skill" or "install plugin".
 
