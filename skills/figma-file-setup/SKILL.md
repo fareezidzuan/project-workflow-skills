@@ -1,11 +1,11 @@
 ---
 name: figma-file-setup
-description: Organise a Figma Design file the Tuliss way. Inspects the file read-only, proposes a mapping table, and after approval sets the three-page baseline (Exploration and UI Design on a #1E1E1E canvas, Local components on #F5F5F5), then lays out each feature on the UI Design page as one block - a white Section Header on the left, then Happy Path, Edge Cases and Error Handling sections with fixed padding and spacing, Design Notes, and Autoflow arrows - with the Tuliss naming and status rules. Can also add an optional 1920×1080 cover thumbnail (logo, project-management link, status pill, two-line heading, badges; Dark or Light theme; Orange, Green, Blue or Purple accent). Never deletes pages or nodes. Use when the user says set up my Figma file, Figma cover, cover thumbnail, file thumbnail, organise my Figma pages, Figma page structure, Figma file structure, Section Header, structure this feature in Figma, tidy my Figma file, Figma naming, or status emoji in Figma.
+description: "Organise a Figma Design file the Tuliss way. Inspects the file read-only, proposes a mapping table, and after approval sets the three-page baseline (Exploration and UI Design on a #1E1E1E canvas, Local components on #F5F5F5), then lays out each feature on the UI Design page as one block - a white Section Header on the left, then Happy Path, Edge Cases and Error Handling sections with fixed padding and spacing, Design Notes, and Autoflow arrows - with the Tuliss naming and status rules. Can also add an optional 1920×1080 cover thumbnail (logo, project-management link, status pill, two-line heading, badges; Dark or Light theme; Orange, Green, Blue or Purple accent). Never deletes pages or nodes. Use when the user says set up my Figma file, Figma cover, cover thumbnail, file thumbnail, organise my Figma pages, Figma page structure, Figma file structure, Section Header, structure this feature in Figma, tidy my Figma file, Figma naming, or status emoji in Figma."
 ---
 
 # Figma file setup
 
-Version: v1.1 — 2026-12 · Licence: MIT
+Version: v1.2 — 2026-12 · Licence: MIT
 
 Triggers: set up my Figma file, organise my Figma pages, Figma page structure, structure this feature in Figma, add a Section Header, make a Figma cover, cover thumbnail, rename my frames, Figma naming and status, tidy my Figma design file.
 

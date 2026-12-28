@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.1 — 2026-12-28
+Fix: Claude now reads the whole figma-file-setup description.
+
+- **figma-file-setup v1.2:** the description is now in quotes. Without them, Claude stopped reading at the `#` in `#1E1E1E`, so it never saw the cover thumbnail or the list of when to use the skill. The wording is unchanged.
+- **README** updated. Plugin version `1.17.1`. Other skills unchanged.
+
 ## 1.17.0 — 2026-12-28
 Optional link to the diagram-design plugin, and labelled groups in the workflow PNG.
 
