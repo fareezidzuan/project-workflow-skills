@@ -136,7 +136,9 @@ Cowork can work directly in your project folders, so files land in the right pla
 Menu names in the Claude apps change from time to time. If a step doesn't match what you see, search the Claude help centre for "upload skill" or "install plugin".
 
 ### Updating (desktop, web app and Cowork)
-Auto-update only exists in Claude Code. Elsewhere:
+**Added from GitHub:** the pack can update by itself. On the Plugins page, choose **Add → Add marketplace**, enter `fareezidzuan/project-workflow-skills`, and add the plugin. Then turn on **Sync automatically** for that marketplace.
+
+**Uploaded as a ZIP:** it doesn't update by itself.
 1. Check [CHANGELOG.md](CHANGELOG.md) for what's new. Each skill's version is on the line under its title in `SKILL.md`.
 2. Download the new ZIP and upload it again. Remove or replace the old copy so only one version is installed.
 
