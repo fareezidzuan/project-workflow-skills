@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.2 — 2026-12-28
+Two shorter skill descriptions, and the right steps for updating by hand in Claude Code.
+
+- **project-repo-setup** and **feature-delivery-loop:** descriptions shortened to fit the 1,024-character limit for uploaded skills. The list of when to use each skill is unchanged. Skill versions stay the same, because nothing else in them changed.
+- **README:** updating by hand in Claude Code takes two commands. The one it gave only refreshed the marketplace list. Plugin version `1.17.2`. Other skills unchanged.
+
 ## 1.17.1 — 2026-12-28
 Fix: Claude now reads the whole figma-file-setup description.
 
